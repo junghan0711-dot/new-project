@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>地方創生工作坊｜互動文字雲</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="badge" id="room-badge">場次：default</span>
+          <h1 id="room-title">地方創生工作坊｜核心關鍵詞共創</h1>
+          <p class="prompt" id="room-prompt">
+            談到地方創生，你認為最關鍵的資源、課題或願景詞彙是什麼？（可輸入多個詞，次數越多字體越大）
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn btn-ghost" id="btn-copy-link" type="button">複製網址</button>
+          <button class="btn btn-ghost" id="btn-room-settings" type="button">題目／場次</button>
+          <button class="btn btn-ghost" id="btn-export-png" type="button">存成圖片</button>
+          <a class="btn btn-ghost" id="btn-export-csv" href="/api/export?room=default">匯出 CSV</a>
+          <button class="btn btn-primary" id="btn-projector" type="button">投影模式</button>
+        </div>
+      </header>
+
+      <section class="stats-bar" aria-label="即時統計">
+        <div class="stat-pill">
+          <span class="stat-label">累積提交</span>
+          <strong id="stat-total">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">不重複詞彙</span>
+          <strong id="stat-unique">0</strong>
+        </div>
+        <div class="legend" id="category-legend"></div>
+        <div class="sync-status" id="sync-status">每 5 秒同步 D1</div>
+      </section>
+
+      <main class="workspace">
+        <section class="card input-card" id="input-card">
+          <h2>輸入你的關鍵詞</h2>
+          <form id="word-form">
+            <div class="field">
+              <label for="words-input">關鍵詞（可用逗號、頓號或換行一次送出多個詞）</label>
+              <textarea
+                id="words-input"
+                rows="3"
+                maxlength="300"
+                placeholder="例如：青年返鄉、老屋活化、食農教育、工藝傳承"
+                required
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <span class="field-label">面向分類</span>
+              <div class="category-pills" id="category-pills" role="radiogroup" aria-label="面向分類">
+                <button type="button" class="cat-pill active" data-cat="文化記憶">文化記憶</button>
+                <button type="button" class="cat-pill" data-cat="產業創生">產業創生</button>
+                <button type="button" class="cat-pill" data-cat="空間活化">空間活化</button>
+                <button type="button" class="cat-pill" data-cat="青年回流">青年回流</button>
+                <button type="button" class="cat-pill" data-cat="生態永續">生態永續</button>
+                <button type="button" class="cat-pill" data-cat="一般">一般</button>
+              </div>
+            </div>
+
+            <div class="field row-inline">
+              <div class="author-wrap">
+                <label for="author-input">組別／姓名（選填）</label>
+                <input id="author-input" type="text" maxlength="20" placeholder="例如：第三組／王小明" />
+              </div>
+              <button class="btn btn-submit" id="btn-submit" type="submit">送出到文字雲</button>
+            </div>
+
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="recent-section">
+            <div class="recent-header">
+              <h3>最新投入紀錄</h3>
+              <button class="btn-link danger" id="btn-clear-room" type="button">清空本場次</button>
+            </div>
+            <ul class="recent-list" id="recent-list"></ul>
+          </div>
+        </section>
+
+        <section class="card cloud-card">
+          <div class="cloud-stage" id="cloud-stage">
+            <canvas id="cloud-canvas"></canvas>
+            <div class="empty-state" id="empty-state">
+              <p>目前還沒有關鍵詞，從左側輸入第一個想法吧！</p>
+            </div>
+            <div class="cloud-tooltip" id="cloud-tooltip" hidden></div>
+          </div>
+          <div class="top-words-strip" id="top-words-strip"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="modal" id="room-modal">
+      <form method="dialog" class="modal-form" id="room-form">
+        <h3>設定工作坊題目與場次</h3>
+        <div class="field">
+          <label for="modal-room-id">場次代碼（英數字或連字號，切換不同討論場次）</label>
+          <input id="modal-room-id" type="text" maxlength="40" pattern="[a-zA-Z0-9_-]+" required />
+        </div>
+        <div class="field">
+          <label for="modal-room-title">工作坊標題</label>
+          <input id="modal-room-title" type="text" maxlength="60" required />
+        </div>
+        <div class="field">
+          <label for="modal-room-prompt">討論引導題目</label>
+          <textarea id="modal-room-prompt" rows="3" maxlength="200" required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="btn-modal-cancel" type="button">取消</button>
+          <button class="btn btn-primary" type="submit">套用設定</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

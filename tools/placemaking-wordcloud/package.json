@@ -1,0 +1,16 @@
+{
+  "name": "placemaking-wordcloud",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply placemaking-wordcloud-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply placemaking-wordcloud-db --remote"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
